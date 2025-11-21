@@ -183,13 +183,13 @@ class _PlanillaAlimentosWidgetState extends State<PlanillaAlimentosWidget> {
       _saveAlimentosModel.idAccion = 1;
 
       _saveAlimentosServices
-          .accionesPlanillaAlimentos(_saveAlimentosModel)
+          .accionesPlanillaVarios(_saveAlimentosModel)
           .then((value) {
         print("Salvadito ?");
         print(value);
         if (value != null) {
           if (value == "1") {
-            print("Alimentos Save");
+            print("Varios Save");
             ShowMessage("Documento Guardado Correctamente",1);
           //  Navigator.pop(context);
           }else {

@@ -13,6 +13,7 @@ import 'package:transmap_app/src/widgets/Planillas/planilla_pasajes_widget.dart'
 import 'package:transmap_app/src/widgets/Planillas/planilla_peajes_widget.dart';
 import 'package:transmap_app/src/widgets/Planillas/planilla_servicios_widget.dart';
 import 'package:transmap_app/src/widgets/Planillas/planilla_show_widget.dart';
+import 'package:transmap_app/src/widgets/Planillas/planilla_varios_widget.dart';
 import 'package:transmap_app/src/widgets/planilla_documentos_widget.dart';
 import 'package:transmap_app/utils/sp_global.dart';
 
@@ -158,6 +159,11 @@ class _PlanillaGastosPageState extends State<PlanillaGastosPage> {
                 child: Text("Servicios"),
                 //  value: 10769,
                 value: 10746,
+              ),
+              PopupMenuItem(
+                child: Text("Varios"),
+                //  value: 10769,
+                value: 11000,
               ),
             ],
           )
@@ -436,6 +442,10 @@ class _PlanillaGastosPageState extends State<PlanillaGastosPage> {
           //SERVICIOS
           return PlanillaServiciosWidget(
               idViajeW: idViaje, tipoDocGasto: choice.toString());
+        } else if (choice == 11000) {
+      //VARIOS
+          return PlanillaVariosWidget(
+          idViajeW: idViaje, tipoDocGasto: choice.toString());
         } else {
           return Container();
         }

@@ -300,6 +300,32 @@ class PlanillaGastosServices {
     }
   }
 
+  Future<String> accionesPlanillaVarios(PlanillaGastosAlimentosModel model) async{
+    try {
+      print("PN");
+      SharedPreferences prefs = await SharedPreferences.getInstance();
+      // model.fecha =
+      model.usuario = prefs.getString('idUser');
+      print(model.toJson());
+      String url = kUrl + "/PlanillaGastos_VariosAcciones";
+      http.Response resp = await http.post(Uri.parse(url),
+          headers: {
+            'Content-type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: jsonEncode(model.toJson()));
+      print(jsonEncode(model.toJson()));
+      var decodeData = json.decode(resp.body);
+      print(decodeData["resultado"]);
+      return decodeData["resultado"];
+    } catch (e) {
+
+      print(e);
+      return "0";
+    }
+  }
+
+
 
   Future<String> accionesPlanillaEstacionamiento(PlanillaGastosEstacionamientoModel model) async{
     try {
@@ -547,7 +573,7 @@ class PlanillaGastosServices {
     //   headers: {
     //     "Content-Type": "application/json",
     //   },
-    String url = kUrl + "http://intranet.gepp.pe:8029/Service/Service1.svc/ObtenerValoresRuc";
+    String url = kUrl + "/ObtenerValoresRuc";
     http.Response response = await http.post(Uri.parse(url),
       headers: {
         'Content-type': 'application/json',
